@@ -9,6 +9,8 @@ services:
       POSTGRES_DB: postgres_queries
     ports:
       - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
   pgadmin:
     image: dpage/pgadmin4
     environment:
@@ -17,3 +19,6 @@ services:
       PGADMIN_CONFIG_SERVER_MODE: 'False'
     ports:
       - "5050:80"
+
+volumes:
+  postgres_data:
