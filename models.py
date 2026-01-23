@@ -13,7 +13,6 @@ book_tag_association_table = Table(
 )
 
 
-
 class Author(Base):
     name: Mapped[str] = mapped_column(unique=True)
     bio: Mapped[str]
