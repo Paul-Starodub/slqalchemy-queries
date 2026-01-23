@@ -18,9 +18,20 @@ class Author(Base):
     bio: Mapped[str]
 
     books: Mapped[list["Book"]] = relationship(back_populates="author", cascade="all, delete-orphan")
+    profile: Mapped["Profile"] = relationship(back_populates="author", uselist=False)  # one-to-one relationship
 
     def __repr__(self) -> str:
         return f"<Author {self.name}>"
+
+
+class Profile(Base):
+    author_id: Mapped[int] = mapped_column(ForeignKey("authors.id"))
+    bio: Mapped[str | None] = mapped_column(default=None)
+
+    author: Mapped["Author"] = relationship(back_populates="profile", uselist=False)  # one-to-one relationship
+
+    def __repr__(self) -> str:
+        return f"<Profile {self.author_id} - {self.author_id}>"
 
 
 class Book(Base):
