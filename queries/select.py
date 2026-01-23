@@ -10,7 +10,7 @@ def get_books():
 
         # res = session.execute(stmt)  # Result
 
-        # res = session.execute(stmt).all()  # Return all rows in a sequence.
+        res = session.execute(stmt).all()  # Return all rows in a sequence.
 
         # res = session.execute(stmt).close()  # close this Result.
 
@@ -34,8 +34,6 @@ def get_books():
 
         # res = session.execute(stmt).merge()  # Merge this Result with other compatible result objects.
 
-        # res = session.execute(stmt).one()  # Return exactly one row or raise an exception.
-
         # stmt = select(Book).where(Book.id == 1)
         # res = session.execute(stmt).one()  # Return exactly one row or raise an exception.
 
@@ -55,7 +53,7 @@ def get_books():
 
         # res = session.execute(stmt).scalars().unique().all()  # Apply unique filtering to the objects returned by this Result. (python level)
 
-        res = session.execute(stmt).yield_per(1).scalars()  # Configure the row-fetching strategy to fetch num rows at a time.
+        # res = session.execute(stmt).yield_per(1).scalars()  # Configure the row-fetching strategy to fetch num rows at a time.
 
         print(f"{res=}")
 
