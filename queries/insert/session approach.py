@@ -1,4 +1,5 @@
 from datetime import date
+from decorators import measure_time
 from engine import SessionLocal
 from models import Author, Profile, Book
 
@@ -10,7 +11,7 @@ def add_author():
         # print(dir(session))
         session.commit()
 
-
+@measure_time
 def add_two_books():
     with SessionLocal() as session:
         author = session.get(Author, 1)
